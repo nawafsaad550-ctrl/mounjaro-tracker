@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#155e55">
+<meta name="theme-color" content="#0f5c52">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mounjaro">
@@ -11,27 +11,155 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Mounjaro Tracker</title>
 <style>
-:root{--green:#155e55;--mint:#e7f3ef;--ink:#172b28;--muted:#6b7c78;--bg:#f4f7f6;--card:#fff;--line:#e4ece9;--red:#b54747}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:linear-gradient(135deg,#155e55,#278575);color:white;padding:22px 18px 26px;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:23px;font-weight:800}.sub{opacity:.85;font-size:13px;margin-top:5px}
-button,select,input,textarea{font:inherit}button{border:0;border-radius:13px;padding:12px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}.ghost{background:#ffffff22;color:white;border:1px solid #ffffff55;padding:9px 12px}
-main{max-width:720px;margin:auto;padding:16px;display:grid;gap:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 3px 12px #183d3210}
-.card h2{font-size:16px;margin:0 0 12px}.metric{font-size:25px;font-weight:800;margin:6px 0}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.wide{width:100%}
-.tabs{display:flex;gap:8px;overflow:auto}.tabs button{white-space:nowrap;background:#e3ece9;color:var(--green)}.tabs button.active{background:var(--green);color:white}
-label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:44px}textarea{min-height:70px}
-form{display:grid;gap:5px}.actions{display:flex;gap:8px;margin-top:14px}.actions>*{flex:1}
-.entry{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.pill{background:var(--mint);color:var(--green);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
-canvas{width:100%;height:190px;display:block}.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f3dfae;color:#74551b;padding:12px;border-radius:13px;font-size:12px;line-height:1.5}
-.sitegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sitegrid button{background:#e8f1ee;color:var(--green);border:2px solid transparent}.sitegrid button.selected{border-color:var(--green);background:#d6eae4}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 20px 22px}
+:root{
+  --green:#0f5c52;
+  --green-2:#1c7d6e;
+  --mint:#e5f3ef;
+  --mint-2:#d1ebe4;
+  --ink:#132623;
+  --muted:#627570;
+  --bg:#f2f6f5;
+  --card:#ffffff;
+  --line:#e1ece8;
+  --red:#b83b3b;
+  --red-bg:#fff0f0;
+  --amber:#8a5609;
+  --amber-bg:#fff8e7;
+  --amber-line:#f2d79c;
+  --shadow:0 8px 24px rgba(15,92,82,.06)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#e4f1ed 0%,var(--bg) 42%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  min-height:100vh
+}
+header{
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-2) 100%);
+  color:#fff;
+  padding:22px 18px 28px;
+  border-radius:0 0 28px 28px;
+  box-shadow:0 10px 28px rgba(15,92,82,.18)
+}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:720px;margin:auto}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.sub{opacity:.9;font-size:13px;margin-top:4px}
+button,select,input,textarea{font:inherit}
+button{
+  border:0;border-radius:14px;padding:12px 16px;
+  background:var(--green);color:#fff;font-weight:700;cursor:pointer;
+  transition:transform .12s ease,opacity .15s ease,background .15s ease
+}
+button:active{transform:scale(.98)}
+.ghost{
+  background:rgba(255,255,255,.16);color:#fff;
+  border:1px solid rgba(255,255,255,.35);padding:9px 13px;border-radius:12px;
+  backdrop-filter:blur(8px)
+}
+.btn-sm{padding:7px 11px;border-radius:10px;font-size:12px}
+.btn-edit{background:var(--mint);color:var(--green)}
+.btn-del{background:var(--red-bg);color:var(--red)}
+.btn-cancel{background:#e8efed;color:var(--green)}
+.btn-smart{background:#fff;color:var(--green);padding:8px 12px;border-radius:11px;font-size:12px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+main{max-width:720px;margin:-10px auto 0;padding:0 16px 18px;display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:17px;box-shadow:var(--shadow)
+}
+.hero-card{
+  background:linear-gradient(135deg,#0d5249 0%,#187365 65%,#228a79 100%);
+  color:#fff;border:0;box-shadow:0 12px 28px rgba(15,92,82,.22)
+}
+.card h2{font-size:16px;font-weight:800;margin:0 0 12px}
+.metric{font-size:26px;font-weight:800;margin:6px 0;letter-spacing:-.4px}
+.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wide{width:100%}
+.tabs{
+  display:flex;gap:8px;overflow:auto;padding:4px 2px;
+  scrollbar-width:none
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  white-space:nowrap;background:#e6efec;color:var(--green);
+  border-radius:14px;padding:10px 14px;font-size:13px
+}
+.tabs button.active{
+  background:var(--green);color:#fff;
+  box-shadow:0 6px 16px rgba(15,92,82,.2)
+}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px;color:var(--ink)}
+input,select,textarea{
+  width:100%;padding:12px 13px;border:1.5px solid var(--line);
+  border-radius:13px;background:#fbfdfc;color:var(--ink);min-height:46px;
+  transition:border-color .15s ease,box-shadow .15s ease
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--green-2);
+  box-shadow:0 0 0 3px rgba(28,125,110,.12);background:#fff
+}
+textarea{min-height:74px;resize:vertical}
+form{display:grid;gap:4px}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.actions>*{flex:1;min-width:110px}
+.entry{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 0;border-bottom:1px solid var(--line)
+}
+.entry:last-child{border:0;padding-bottom:2px}
+.entry-actions{display:flex;gap:6px;margin-top:7px;justify-content:flex-end}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--mint);color:var(--green);
+  padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800
+}
+.badge-warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.progress-track{
+  width:100%;height:8px;border-radius:99px;
+  background:rgba(255,255,255,.22);overflow:hidden;margin-top:10px
+}
+.progress-fill{
+  height:100%;border-radius:99px;background:#fff;
+  transition:width .3s ease
+}
+.smart-box{
+  background:var(--amber-bg);border:1px solid var(--amber-line);
+  color:var(--amber);padding:12px 14px;border-radius:15px;
+  font-size:12.5px;line-height:1.55;margin-top:10px
+}
+canvas{width:100%;height:190px;display:block}
+.hidden{display:none!important}
+.notice{
+  background:var(--amber-bg);border:1px solid var(--amber-line);
+  color:var(--amber);padding:12px 14px;border-radius:14px;
+  font-size:12px;line-height:1.55
+}
+.sitegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sitegrid button{
+  background:#edf4f2;color:var(--green);
+  border:2px solid transparent;border-radius:13px
+}
+.sitegrid button.selected{
+  border-color:var(--green);background:var(--mint-2)
+}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:6px 20px 24px}
 [dir=rtl] .entry{text-align:right}
+[dir=rtl] .entry-actions{justify-content:flex-start}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div><div class="brand">Mounjaro Tracker</div><div class="sub" data-i18n="subtitle">سجل الجرعات والوزن والنشاط</div></div><button class="ghost" id="langBtn">EN</button></div>
+ <div class="top">
+  <div>
+   <div class="brand">Mounjaro Tracker</div>
+   <div class="sub" data-i18n="subtitle">سجل الجرعات والوزن والنشاط</div>
+  </div>
+  <button class="ghost" id="langBtn">EN</button>
+ </div>
 </header>
 <main>
  <div class="tabs">
@@ -40,106 +168,691 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 20px 22px
   <button data-tab="activity" data-i18n="activity">النشاط</button>
   <button data-tab="settings" data-i18n="settings">التذكيرات والإعدادات</button>
  </div>
+
  <section id="home" class="panel">
-  <div class="card" style="background:var(--green);color:white">
-   <div class="muted" style="color:#d6e9e4" data-i18n="nextDose">موعد الجرعة القادمة</div>
-   <div class="metric" id="nextLabel">—</div><div class="muted" style="color:#d6e9e4" id="nextSub">اضبط التذكير من الإعدادات</div>
+  <div class="card hero-card">
+   <div class="row">
+    <div>
+     <div class="muted" style="color:#d6eee8" data-i18n="nextDose">موعد الجرعة القادمة</div>
+     <div class="metric" id="nextLabel">—</div>
+     <div class="muted" style="color:#d6eee8" id="nextSub">اضبط التذكير من الإعدادات</div>
+    </div>
+    <span class="badge" style="background:rgba(255,255,255,.18);color:#fff" id="cycleBadge">0 / 4</span>
+   </div>
+   <div class="progress-track"><div class="progress-fill" id="cycleBar" style="width:0%"></div></div>
+   <div class="muted" style="color:#e4f5f1;margin-top:8px" id="cycleHint"></div>
+   <div id="homeUpgradeBanner" class="smart-box hidden">
+    <div class="row">
+     <span id="homeUpgradeText"></span>
+     <button type="button" class="btn-smart" id="quickUpgradeBtn" data-i18n="applySuggested">اعتماد الجرعة المقترحة</button>
+    </div>
+   </div>
   </div>
+
   <div class="grid">
-   <div class="card"><div class="muted" data-i18n="dosesCount">عدد الجرعات المسجلة</div><div class="metric" id="doseCount">0</div></div>
+   <div class="card"><div class="muted" data-i18n="dosesCount">عدد الجرعات المسجلة</div><div class="metric" id="doseCount">0</div><div class="muted" id="currentDoseSub"></div></div>
    <div class="card"><div class="muted" data-i18n="weightChange">تغير الوزن</div><div class="metric" id="weightChange">—</div></div>
    <div class="card"><div class="muted" data-i18n="latestWeight">آخر وزن</div><div class="metric" id="latestWeight">—</div></div>
-   <div class="card"><div class="muted" data-i18n="todaySteps">خطوات اليوم</div><div class="metric" id="todaySteps">—</div></div>
+   <div class="card"><div class="muted" data-i18n="todaySteps">خطوات اليوم</div><div class="metric" id="todaySteps">—</div><div class="muted" id="todayExerciseSub"></div></div>
   </div>
-  <div class="card"><h2 data-i18n="weightChart">تطور الوزن</h2><canvas id="chart" width="650" height="220"></canvas><div class="muted" data-i18n="chartHint">يظهر الرسم بعد تسجيل وزنين أو أكثر.</div></div>
-  <div class="card"><div class="row"><h2 data-i18n="recentDoses">آخر الجرعات</h2><button data-go="dose" data-i18n="add">إضافة</button></div><div id="recentList"></div></div>
+
+  <div class="card">
+   <h2 data-i18n="weightChart">تطور الوزن</h2>
+   <canvas id="chart" width="650" height="220"></canvas>
+   <div class="muted" data-i18n="chartHint">يظهر الرسم بعد تسجيل وزنين أو أكثر.</div>
+  </div>
+
+  <div class="card">
+   <div class="row">
+    <h2 style="margin:0" data-i18n="recentDoses">آخر الجرعات</h2>
+    <button data-go="dose" data-i18n="add">إضافة</button>
+   </div>
+   <div id="recentList" style="margin-top:6px"></div>
+  </div>
+
   <div class="notice" data-i18n="privacyNote">بياناتك تحفظ محلياً في هذا المتصفح على جهازك. لا تحذف بيانات الموقع أو المتصفح حتى لا تفقد السجل.</div>
  </section>
+
  <section id="dose" class="panel hidden">
-  <div class="card"><h2 data-i18n="logDose">تسجيل جرعة مونجارو</h2>
+  <div class="card">
+   <h2 id="doseFormTitle" data-i18n="logDose">تسجيل جرعة مونجارو</h2>
+   <div id="formSmartNotice" class="smart-box hidden">
+    <div class="row">
+     <span id="formSmartText"></span>
+     <button type="button" class="btn-smart" id="applySuggestionInForm" data-i18n="useSuggested">استخدام المقترحة</button>
+    </div>
+   </div>
    <form id="doseForm">
-    <label data-i18n="dateTime">التاريخ والوقت</label><input type="datetime-local" id="doseDate" required>
-    <label data-i18n="doseAmount">الجرعة (ملغ)</label><select id="doseMg"><option>2.5</option><option>5</option><option>7.5</option><option>10</option><option>12.5</option><option>15</option></select>
-    <label data-i18n="injectionSite">مكان الحقن</label><div class="sitegrid" id="siteButtons"><button type="button" data-site="abdomen" class="selected" data-i18n="abdomen">البطن</button><button type="button" data-site="thigh" data-i18n="thigh">الفخذ</button><button type="button" data-site="arm" data-i18n="arm">أعلى الذراع</button></div>
-    <label data-i18n="side">الجهة</label><select id="side"><option value="left" data-i18n="left">يسار</option><option value="right" data-i18n="right">يمين</option><option value="center" data-i18n="center">الوسط</option></select>
+    <label data-i18n="dateTime">التاريخ والوقت (ميلادي)</label><input type="datetime-local" id="doseDate" required>
+    <label data-i18n="doseAmount">الجرعة (ملغ)</label>
+    <select id="doseMg">
+     <option value="2.5">2.5</option>
+     <option value="5">5</option>
+     <option value="7.5">7.5</option>
+     <option value="10">10</option>
+     <option value="12.5">12.5</option>
+     <option value="15">15</option>
+    </select>
+    <label data-i18n="injectionSite">مكان الحقن</label>
+    <div class="sitegrid" id="siteButtons">
+     <button type="button" data-site="abdomen" class="selected" data-i18n="abdomen">البطن</button>
+     <button type="button" data-site="thigh" data-i18n="thigh">الفخذ</button>
+     <button type="button" data-site="arm" data-i18n="arm">أعلى الذراع</button>
+    </div>
+    <label data-i18n="side">الجهة</label>
+    <select id="side">
+     <option value="left" data-i18n="left">يسار</option>
+     <option value="right" data-i18n="right">يمين</option>
+     <option value="center" data-i18n="center">الوسط</option>
+    </select>
     <label data-i18n="weightAfter">الوزن بعد الجرعة (كجم)</label><input id="doseWeight" type="number" min="20" max="400" step=".1" placeholder="مثال: 92.5">
     <label data-i18n="notes">ملاحظات</label><textarea id="doseNotes"></textarea>
-    <div class="actions"><button type="submit" data-i18n="saveDose">حفظ الجرعة</button><button type="reset" class="secondary" style="background:#e8efed;color:var(--green)" data-i18n="clear">مسح</button></div>
+    <div class="actions">
+     <button type="submit" id="doseSubmitBtn" data-i18n="saveDose">حفظ الجرعة</button>
+     <button type="button" id="cancelDoseEdit" class="btn-cancel hidden" data-i18n="cancelEdit">إلغاء التعديل</button>
+     <button type="reset" id="doseResetBtn" class="btn-cancel" data-i18n="clear">مسح</button>
+    </div>
    </form>
   </div>
  </section>
+
  <section id="activity" class="panel hidden">
-  <div class="card"><h2 data-i18n="dailyActivity">النشاط اليومي</h2><div class="notice" data-i18n="healthLimit">نسخة الويب لا تستطيع قراءة HealthKit أو بيانات Apple Watch تلقائياً. أدخل بياناتك اليومية هنا يدوياً، أو افتح تطبيق الصحة للاطلاع عليها.</div>
+  <div class="card">
+   <h2 id="activityFormTitle" data-i18n="dailyActivity">النشاط اليومي</h2>
+   <div class="notice" data-i18n="healthLimit">نسخة الويب لا تستطيع قراءة HealthKit أو بيانات Apple Watch تلقائياً. أدخل بياناتك اليومية هنا يدوياً، أو افتح تطبيق الصحة للاطلاع عليها.</div>
    <form id="activityForm">
-    <label data-i18n="activityDate">التاريخ</label><input type="date" id="activityDate" required>
+    <label data-i18n="activityDate">التاريخ (ميلادي)</label><input type="date" id="activityDate" required>
     <label data-i18n="steps">الخطوات</label><input type="number" min="0" id="steps" placeholder="مثال: 8500">
     <label data-i18n="exerciseMins">مدة التمرين (دقيقة)</label><input type="number" min="0" id="exercise" placeholder="مثال: 35">
-    <label data-i18n="workoutType">نوع التمرين</label><select id="workout"><option value="walk" data-i18n="walk">مشي</option><option value="run" data-i18n="run">جري</option><option value="gym" data-i18n="gym">تمارين مقاومة / نادي</option><option value="bike" data-i18n="bike">دراجة</option><option value="other" data-i18n="other">أخرى</option></select>
+    <label data-i18n="workoutType">نوع التمرين</label>
+    <select id="workout">
+     <option value="walk" data-i18n="walk">مشي</option>
+     <option value="run" data-i18n="run">جري</option>
+     <option value="gym" data-i18n="gym">تمارين مقاومة / نادي</option>
+     <option value="bike" data-i18n="bike">دراجة</option>
+     <option value="other" data-i18n="other">أخرى</option>
+    </select>
     <label data-i18n="calories">السعرات النشطة (اختياري)</label><input type="number" min="0" id="calories">
-    <button type="submit" data-i18n="saveActivity">حفظ النشاط</button>
+    <div class="actions">
+     <button type="submit" id="activitySubmitBtn" data-i18n="saveActivity">حفظ النشاط</button>
+     <button type="button" id="cancelActivityEdit" class="btn-cancel hidden" data-i18n="cancelEdit">إلغاء التعديل</button>
+    </div>
    </form>
   </div>
-  <div class="card"><h2 data-i18n="activityHistory">سجل النشاط</h2><div id="activityList"></div></div>
+  <div class="card">
+   <div class="row"><h2 style="margin:0" data-i18n="activityHistory">سجل النشاط</h2><div class="muted" id="activityTotals"></div></div>
+   <div id="activityList" style="margin-top:6px"></div>
+  </div>
  </section>
+
  <section id="settings" class="panel hidden">
-  <div class="card"><h2 data-i18n="reminderSettings">إعداد تذكير الجرعة الأسبوعي</h2>
-   <label data-i18n="weekday">اليوم</label><select id="reminderDay"><option value="0" data-i18n="sun">الأحد</option><option value="1" data-i18n="mon">الاثنين</option><option value="2" data-i18n="tue">الثلاثاء</option><option value="3" data-i18n="wed">الأربعاء</option><option value="4" data-i18n="thu">الخميس</option><option value="5" data-i18n="fri">الجمعة</option><option value="6" data-i18n="sat">السبت</option></select>
+  <div class="card">
+   <h2 data-i18n="reminderSettings">إعداد تذكير الجرعة الأسبوعي</h2>
+   <label data-i18n="weekday">اليوم</label>
+   <select id="reminderDay">
+    <option value="0" data-i18n="sun">الأحد</option>
+    <option value="1" data-i18n="mon">الاثنين</option>
+    <option value="2" data-i18n="tue">الثلاثاء</option>
+    <option value="3" data-i18n="wed">الأربعاء</option>
+    <option value="4" data-i18n="thu">الخميس</option>
+    <option value="5" data-i18n="fri">الجمعة</option>
+    <option value="6" data-i18n="sat">السبت</option>
+   </select>
    <label data-i18n="time">الوقت</label><input type="time" id="reminderTime" value="20:00">
    <button id="saveReminder" class="wide" data-i18n="saveReminder">حفظ التذكير</button>
    <p class="muted" data-i18n="reminderExplain">يمكن إضافة الموعد إلى تقويم الآيفون. إشعارات الويب تحتاج إعداد إشعارات Push وخادماً؛ هذه النسخة لا ترسل تنبيهاً تلقائياً وهي مغلقة.</p>
-   <button id="calendarBtn" class="wide" style="background:#e7f0ed;color:var(--green)" data-i18n="addCalendar">إضافة إلى تقويم الآيفون</button>
+   <button id="calendarBtn" class="wide" style="background:var(--mint);color:var(--green)" data-i18n="addCalendar">إضافة إلى تقويم الآيفون</button>
   </div>
-  <div class="card"><h2 data-i18n="dataManagement">إدارة البيانات</h2><button id="exportBtn" class="wide" data-i18n="export">تصدير نسخة احتياطية JSON</button><label data-i18n="importLabel">استيراد نسخة احتياطية</label><input type="file" id="importFile" accept=".json,application/json"><button id="deleteAll" class="wide" style="background:#fff0f0;color:var(--red);margin-top:12px" data-i18n="deleteAll">حذف جميع البيانات</button></div>
+  <div class="card">
+   <h2 data-i18n="dataManagement">إدارة البيانات</h2>
+   <button id="exportBtn" class="wide" data-i18n="export">تصدير نسخة احتياطية JSON</button>
+   <label data-i18n="importLabel">استيراد نسخة احتياطية</label><input type="file" id="importFile" accept=".json,application/json">
+   <button id="deleteAll" class="wide" style="background:var(--red-bg);color:var(--red);margin-top:12px" data-i18n="deleteAll">حذف جميع البيانات</button>
+  </div>
  </section>
 </main>
 <footer>Mounjaro Tracker • Personal log • Not medical advice</footer>
+
 <script>
-const translations={
-ar:{subtitle:"سجل الجرعات والوزن والنشاط",home:"الرئيسية",dose:"تسجيل جرعة",activity:"النشاط",settings:"التذكيرات والإعدادات",nextDose:"موعد الجرعة القادمة",dosesCount:"عدد الجرعات المسجلة",weightChange:"تغير الوزن",latestWeight:"آخر وزن",todaySteps:"خطوات اليوم",weightChart:"تطور الوزن",chartHint:"يظهر الرسم بعد تسجيل وزنين أو أكثر.",recentDoses:"آخر الجرعات",add:"إضافة",privacyNote:"بياناتك تحفظ محلياً في هذا المتصفح على جهازك. لا تحذف بيانات الموقع أو المتصفح حتى لا تفقد السجل.",logDose:"تسجيل جرعة مونجارو",dateTime:"التاريخ والوقت",doseAmount:"الجرعة (ملغ)",injectionSite:"مكان الحقن",abdomen:"البطن",thigh:"الفخذ",arm:"أعلى الذراع",side:"الجهة",left:"يسار",right:"يمين",center:"الوسط",weightAfter:"الوزن بعد الجرعة (كجم)",notes:"ملاحظات",saveDose:"حفظ الجرعة",clear:"مسح",dailyActivity:"النشاط اليومي",healthLimit:"نسخة الويب لا تستطيع قراءة HealthKit أو بيانات Apple Watch تلقائياً. أدخل بياناتك اليومية هنا يدوياً، أو افتح تطبيق الصحة للاطلاع عليها.",activityDate:"التاريخ",steps:"الخطوات",exerciseMins:"مدة التمرين (دقيقة)",workoutType:"نوع التمرين",walk:"مشي",run:"جري",gym:"تمارين مقاومة / نادي",bike:"دراجة",other:"أخرى",calories:"السعرات النشطة (اختياري)",saveActivity:"حفظ النشاط",activityHistory:"سجل النشاط",reminderSettings:"إعداد تذكير الجرعة الأسبوعي",weekday:"اليوم",sun:"الأحد",mon:"الاثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",time:"الوقت",saveReminder:"حفظ التذكير",reminderExplain:"يمكن إضافة الموعد إلى تقويم الآيفون. إشعارات الويب تحتاج إعداد إشعارات Push وخادماً؛ هذه النسخة لا ترسل تنبيهاً تلقائياً وهي مغلقة.",addCalendar:"إضافة إلى تقويم الآيفون",dataManagement:"إدارة البيانات",export:"تصدير نسخة احتياطية JSON",importLabel:"استيراد نسخة احتياطية",deleteAll:"حذف جميع البيانات",noEntries:"لا توجد سجلات بعد",kg:"كجم",doseSaved:"تم حفظ الجرعة",activitySaved:"تم حفظ النشاط",confirmDelete:"هل تريد حذف جميع البيانات؟",noReminder:"لم يتم ضبط موعد بعد",nextDate:"الجرعة القادمة حسب الجدول",site:{abdomen:"البطن",thigh:"الفخذ",arm:"أعلى الذراع"},sideName:{left:"يسار",right:"يمين",center:"الوسط"}},
-en:{subtitle:"Your dose, weight and activity journal",home:"Home",dose:"Log dose",activity:"Activity",settings:"Reminders & settings",nextDose:"Next dose date",dosesCount:"Doses recorded",weightChange:"Weight change",latestWeight:"Latest weight",todaySteps:"Today's steps",weightChart:"Weight progress",chartHint:"Chart appears after at least two weight entries.",recentDoses:"Recent doses",add:"Add",privacyNote:"Your data is stored locally in this browser on this device. Do not clear site or browser data or your log may be lost.",logDose:"Log Mounjaro dose",dateTime:"Date & time",doseAmount:"Dose (mg)",injectionSite:"Injection site",abdomen:"Abdomen",thigh:"Thigh",arm:"Upper arm",side:"Side",left:"Left",right:"Right",center:"Center",weightAfter:"Weight after dose (kg)",notes:"Notes",saveDose:"Save dose",clear:"Clear",dailyActivity:"Daily activity",healthLimit:"The web version cannot read HealthKit or Apple Watch data automatically. Enter your daily activity manually, or open Apple Health to view it.",activityDate:"Date",steps:"Steps",exerciseMins:"Exercise duration (minutes)",workoutType:"Workout type",walk:"Walking",run:"Running",gym:"Strength / gym",bike:"Cycling",other:"Other",calories:"Active calories (optional)",saveActivity:"Save activity",activityHistory:"Activity history",reminderSettings:"Weekly dose reminder setup",weekday:"Day",sun:"Sunday",mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",time:"Time",saveReminder:"Save reminder",reminderExplain:"You can add the date to iPhone Calendar. Web push notifications require push setup and a server; this version does not send automatic alerts while closed.",addCalendar:"Add to iPhone Calendar",dataManagement:"Data management",export:"Export JSON backup",importLabel:"Import backup",deleteAll:"Delete all data",noEntries:"No entries yet",kg:"kg",doseSaved:"Dose saved",activitySaved:"Activity saved",confirmDelete:"Delete all data?",noReminder:"No reminder set",nextDate:"Next dose based on schedule",site:{abdomen:"Abdomen",thigh:"Thigh",arm:"Upper arm"},sideName:{left:"Left",right:"Right",center:"Center"}}
+const DOSE_LADDER = [2.5, 5, 7.5, 10, 12.5, 15];
+
+const translations = {
+  ar: {
+    subtitle: "سجل الجرعات والوزن والنشاط", home: "الرئيسية", dose: "تسجيل جرعة", activity: "النشاط", settings: "التذكيرات والإعدادات",
+    nextDose: "موعد الجرعة القادمة", dosesCount: "عدد الجرعات المسجلة", weightChange: "تغير الوزن", latestWeight: "آخر وزن", todaySteps: "خطوات اليوم",
+    weightChart: "تطور الوزن", chartHint: "يظهر الرسم بعد تسجيل وزنين أو أكثر.", recentDoses: "آخر الجرعات", add: "إضافة",
+    privacyNote: "بياناتك تحفظ محلياً في هذا المتصفح على جهازك. لا تحذف بيانات الموقع أو المتصفح حتى لا تفقد السجل.",
+    logDose: "تسجيل جرعة مونجارو", editDoseTitle: "تعديل جرعة مونجارو", dateTime: "التاريخ والوقت (ميلادي)", doseAmount: "الجرعة (ملغ)",
+    injectionSite: "مكان الحقن", abdomen: "البطن", thigh: "الفخذ", arm: "أعلى الذراع", side: "الجهة", left: "يسار", right: "يمين", center: "الوسط",
+    weightAfter: "الوزن بعد الجرعة (كجم)", notes: "ملاحظات", saveDose: "حفظ الجرعة", updateDose: "تحديث الجرعة", cancelEdit: "إلغاء التعديل", clear: "مسح",
+    dailyActivity: "النشاط اليومي", editActivityTitle: "تعديل سجل النشاط",
+    healthLimit: "نسخة الويب لا تستطيع قراءة HealthKit أو بيانات Apple Watch تلقائياً. أدخل بياناتك اليومية هنا يدوياً، أو افتح تطبيق الصحة للاطلاع عليها.",
+    activityDate: "التاريخ (ميلادي)", steps: "الخطوات", exerciseMins: "مدة التمرين (دقيقة)", workoutType: "نوع التمرين",
+    walk: "مشي", run: "جري", gym: "تمارين مقاومة / نادي", bike: "دراجة", other: "أخرى", calories: "السعرات النشطة (اختياري)",
+    saveActivity: "حفظ النشاط", updateActivity: "تحديث النشاط", activityHistory: "سجل النشاط",
+    reminderSettings: "إعداد تذكير الجرعة الأسبوعي", weekday: "اليوم", sun: "الأحد", mon: "الاثنين", tue: "الثلاثاء", wed: "الأربعاء", thu: "الخميس", fri: "الجمعة", sat: "السبت",
+    time: "الوقت", saveReminder: "حفظ التذكير",
+    reminderExplain: "يمكن إضافة الموعد إلى تقويم الآيفون. إشعارات الويب تحتاج إعداد إشعارات Push وخادماً؛ هذه النسخة لا ترسل تنبيهاً تلقائياً وهي مغلقة.",
+    addCalendar: "إضافة إلى تقويم الآيفون", dataManagement: "إدارة البيانات", export: "تصدير نسخة احتياطية JSON", importLabel: "استيراد نسخة احتياطية",
+    deleteAll: "حذف جميع البيانات", noEntries: "لا توجد سجلات بعد", kg: "كجم", doseSaved: "تم حفظ الجرعة", doseUpdated: "تم تحديث الجرعة",
+    activitySaved: "تم حفظ النشاط", activityUpdated: "تم تحديث النشاط", confirmDelete: "هل تريد حذف جميع البيانات؟",
+    confirmDeleteItem: "هل تريد حذف هذا السجل؟", noReminder: "لم يتم ضبط موعد بعد", edit: "تعديل", delete: "حذف", minShort: "د",
+    currentDoseLabel: "الجرعة الحالية", cycleProgress: (dose, count) => `الجرعة ${dose} ملغ: ${count} من 4 استخدامات`,
+    maxDoseReached: (dose, count) => `أعلى جرعة (${dose} ملغ) • ${count} استخدامات مسجلة`,
+    upgradeReady: (curr, next) => `أكملت 4 استخدامات على جرعة ${curr} ملغ؛ يُقترح رفع الجرعة إلى ${next} ملغ.`,
+    upgradeMaxNote: (curr) => `أكملت 4 استخدامات على جرعة ${curr} ملغ (الحد الأقصى في القائمة).`,
+    applySuggested: "اعتماد الجرعة المقترحة", useSuggested: "استخدام المقترحة",
+    site: { abdomen: "البطن", thigh: "الفخذ", arm: "أعلى الذراع" },
+    sideName: { left: "يسار", right: "يمين", center: "الوسط" }
+  },
+  en: {
+    subtitle: "Your dose, weight and activity journal", home: "Home", dose: "Log dose", activity: "Activity", settings: "Reminders & settings",
+    nextDose: "Next dose date", dosesCount: "Doses recorded", weightChange: "Weight change", latestWeight: "Latest weight", todaySteps: "Today's steps",
+    weightChart: "Weight progress", chartHint: "Chart appears after at least two weight entries.", recentDoses: "Recent doses", add: "Add",
+    privacyNote: "Your data is stored locally in this browser on this device. Do not clear site or browser data or your log may be lost.",
+    logDose: "Log Mounjaro dose", editDoseTitle: "Edit Mounjaro dose", dateTime: "Date & time (Gregorian)", doseAmount: "Dose (mg)",
+    injectionSite: "Injection site", abdomen: "Abdomen", thigh: "Thigh", arm: "Upper arm", side: "Side", left: "Left", right: "Right", center: "Center",
+    weightAfter: "Weight after dose (kg)", notes: "Notes", saveDose: "Save dose", updateDose: "Update dose", cancelEdit: "Cancel edit", clear: "Clear",
+    dailyActivity: "Daily activity", editActivityTitle: "Edit activity log",
+    healthLimit: "The web version cannot read HealthKit or Apple Watch data automatically. Enter your daily activity manually, or open Apple Health to view it.",
+    activityDate: "Date (Gregorian)", steps: "Steps", exerciseMins: "Exercise duration (minutes)", workoutType: "Workout type",
+    walk: "Walking", run: "Running", gym: "Strength / gym", bike: "Cycling", other: "Other", calories: "Active calories (optional)",
+    saveActivity: "Save activity", updateActivity: "Update activity", activityHistory: "Activity history",
+    reminderSettings: "Weekly dose reminder setup", weekday: "Day", sun: "Sunday", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday",
+    time: "Time", saveReminder: "Save reminder",
+    reminderExplain: "You can add the date to iPhone Calendar. Web push notifications require push setup and a server; this version does not send automatic alerts while closed.",
+    addCalendar: "Add to iPhone Calendar", dataManagement: "Data management", export: "Export JSON backup", importLabel: "Import backup",
+    deleteAll: "Delete all data", noEntries: "No entries yet", kg: "kg", doseSaved: "Dose saved", doseUpdated: "Dose updated",
+    activitySaved: "Activity saved", activityUpdated: "Activity updated", confirmDelete: "Delete all data?",
+    confirmDeleteItem: "Delete this entry?", noReminder: "No reminder set", edit: "Edit", delete: "Delete", minShort: "m",
+    currentDoseLabel: "Current dose", cycleProgress: (dose, count) => `${dose} mg: ${count} of 4 uses`,
+    maxDoseReached: (dose, count) => `Top dose (${dose} mg) • ${count} logged uses`,
+    upgradeReady: (curr, next) => `4 uses completed on ${curr} mg; suggested step-up is ${next} mg.`,
+    upgradeMaxNote: (curr) => `4 uses completed on ${curr} mg (top dose in list).`,
+    applySuggested: "Apply suggested dose", useSuggested: "Use suggested",
+    site: { abdomen: "Abdomen", thigh: "Thigh", arm: "Upper arm" },
+    sideName: { left: "Left", right: "Right", center: "Center" }
+  }
 };
-let lang=localStorage.getItem("mt_lang")||"ar";
-let data=JSON.parse(localStorage.getItem("mt_data")||'{"doses":[],"activities":[],"reminder":null}');
-let selectedSite="abdomen";
-const tr=k=>translations[lang][k]??k;
-function save(){localStorage.setItem("mt_data",JSON.stringify(data));render();}
-function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;el.textContent=tr(k)});document.getElementById("langBtn").textContent=lang==="ar"?"EN":"عربي";render()}
-document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mt_lang",lang);setLang()};
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go));
-function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
-document.querySelectorAll("[data-site]").forEach(b=>b.onclick=()=>{selectedSite=b.dataset.site;document.querySelectorAll("[data-site]").forEach(x=>x.classList.toggle("selected",x===b))});
-const localDate=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
-document.getElementById("doseDate").value=localDate();document.getElementById("activityDate").value=new Date().toISOString().slice(0,10);
-document.getElementById("doseForm").onsubmit=e=>{e.preventDefault();let w=parseFloat(document.getElementById("doseWeight").value);data.doses.push({date:document.getElementById("doseDate").value,dose:parseFloat(document.getElementById("doseMg").value),site:selectedSite,side:document.getElementById("side").value,weight:Number.isFinite(w)?w:null,notes:document.getElementById("doseNotes").value});data.doses.sort((a,b)=>a.date.localeCompare(b.date));save();alert(tr("doseSaved"));e.target.reset();document.getElementById("doseDate").value=localDate();showTab("home")};
-document.getElementById("activityForm").onsubmit=e=>{e.preventDefault();data.activities=data.activities.filter(a=>a.date!==document.getElementById("activityDate").value);data.activities.push({date:document.getElementById("activityDate").value,steps:+document.getElementById("steps").value||0,exercise:+document.getElementById("exercise").value||0,type:document.getElementById("workout").value,calories:+document.getElementById("calories").value||0});save();alert(tr("activitySaved"));showTab("home")};
-function fmtDate(s){return new Date(s).toLocaleString(lang==="ar"?"ar-SA":"en-US",{dateStyle:"medium",timeStyle:"short"})}
-function render(){
- document.getElementById("doseCount").textContent=data.doses.length;
- const ws=data.doses.filter(d=>d.weight!=null);let latest=ws.at(-1),first=ws[0];
- document.getElementById("latestWeight").textContent=latest?latest.weight.toFixed(1)+" "+tr("kg"):"—";
- document.getElementById("weightChange").textContent=ws.length>1?((latest.weight-first.weight)>0?"+":"")+(latest.weight-first.weight).toFixed(1)+" "+tr("kg"):"—";
- let today=new Date().toISOString().slice(0,10),act=data.activities.find(a=>a.date===today);
- document.getElementById("todaySteps").textContent=act?act.steps.toLocaleString():"—";
- let r=data.reminder;
- if(r){let now=new Date(),d=new Date();let diff=(+r.day-d.getDay()+7)%7;d.setDate(d.getDate()+diff);let [h,m]=r.time.split(":").map(Number);d.setHours(h,m,0,0);if(d<=now)d.setDate(d.getDate()+7);document.getElementById("nextLabel").textContent=d.toLocaleDateString(lang==="ar"?"ar-SA":"en-US",{weekday:"long",month:"short",day:"numeric"});document.getElementById("nextSub").textContent=r.time}
- else{document.getElementById("nextLabel").textContent=tr("noReminder");document.getElementById("nextSub").textContent=""}
- let list=document.getElementById("recentList");list.innerHTML="";
- [...data.doses].reverse().slice(0,5).forEach(d=>{let el=document.createElement("div");el.className="entry";el.innerHTML=`<div><b>${fmtDate(d.date)}</b><div class="muted">${tr("site")[d.site]} • ${tr("sideName")[d.side]}</div></div><div style="text-align:end"><b>${d.dose} mg</b><div class="muted">${d.weight??"—"} ${d.weight?tr("kg"):""}</div></div>`;list.append(el)});
- if(!data.doses.length)list.textContent=tr("noEntries");
- let al=document.getElementById("activityList");al.innerHTML="";
- [...data.activities].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).forEach(a=>{let el=document.createElement("div");el.className="entry";el.innerHTML=`<div><b>${a.date}</b><div class="muted">${tr(a.type)}</div></div><div style="text-align:end"><b>${a.steps.toLocaleString()} ${tr("steps")}</b><div class="muted">${a.exercise} min • ${a.calories} kcal</div></div>`;al.append(el)});
- if(!data.activities.length)al.textContent=tr("noEntries");
- drawChart(ws);
+
+let lang = localStorage.getItem("mt_lang") || "ar";
+let rawData = JSON.parse(localStorage.getItem("mt_data") || '{"doses":[],"activities":[],"reminder":null}');
+let data = {
+  doses: (rawData.doses || []).map((d, i) => ({ ...d, id: d.id || `dose_${i}_${Date.now()}` })),
+  activities: (rawData.activities || []).map((a, i) => ({ ...a, id: a.id || `act_${i}_${Date.now()}` })),
+  reminder: rawData.reminder || null
+};
+
+let selectedSite = "abdomen";
+let editingDoseId = null;
+let editingActivityId = null;
+let manualDoseOverride = false;
+
+const tr = k => translations[lang][k] ?? k;
+const greLocale = () => lang === "ar" ? "ar-SA-u-ca-gregory" : "en-GB-u-ca-gregory";
+
+function analyzeDoseCycle() {
+  if (!data.doses.length) {
+    return { currentDose: 2.5, streakOnCurrent: 0, shouldUpgrade: false, suggestedDose: 2.5, isMax: false };
+  }
+  const sorted = [...data.doses].sort((a, b) => a.date.localeCompare(b.date));
+  const lastDose = Number(sorted.at(-1).dose);
+  let streak = 0;
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    if (Number(sorted[i].dose) === lastDose) streak++;
+    else break;
+  }
+  const idx = DOSE_LADDER.indexOf(lastDose);
+  const nextDose = (idx >= 0 && idx < DOSE_LADDER.length - 1) ? DOSE_LADDER[idx + 1] : lastDose;
+  const shouldUpgrade = streak >= 4 && nextDose !== lastDose;
+  return {
+    currentDose: lastDose,
+    streakOnCurrent: streak,
+    shouldUpgrade,
+    suggestedDose: shouldUpgrade ? nextDose : lastDose,
+    isMax: idx === DOSE_LADDER.length - 1 && streak >= 4
+  };
 }
-function drawChart(ws){let c=document.getElementById("chart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(ws.length<2)return;let vals=ws.map(x=>x.weight),min=Math.min(...vals)-1,max=Math.max(...vals)+1;ctx.strokeStyle="#238575";ctx.lineWidth=4;ctx.beginPath();ws.forEach((p,i)=>{let x=30+i*(c.width-60)/(ws.length-1),y=c.height-30-(p.weight-min)/(max-min)*(c.height-60);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ws.forEach((p,i)=>{let x=30+i*(c.width-60)/(ws.length-1),y=c.height-30-(p.weight-min)/(max-min)*(c.height-60);ctx.fillStyle="#155e55";ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill()})}
-document.getElementById("saveReminder").onclick=()=>{data.reminder={day:+document.getElementById("reminderDay").value,time:document.getElementById("reminderTime").value};save();alert(lang==="ar"?"تم حفظ الموعد":"Reminder saved")};
-function nextDoseDate(){if(!data.reminder)return null;let d=new Date(),diff=(data.reminder.day-d.getDay()+7)%7;d.setDate(d.getDate()+diff);let [h,m]=data.reminder.time.split(":").map(Number);d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+7);return d}
-document.getElementById("calendarBtn").onclick=()=>{let d=nextDoseDate();if(!d){alert(tr("noReminder"));return}let end=new Date(d.getTime()+15*60000);const stamp=x=>x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");let ics=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Mounjaro Tracker//EN\nBEGIN:VEVENT\nUID:${Date.now()}@mounjaro-tracker\nDTSTAMP:${stamp(new Date())}\nDTSTART:${stamp(d)}\nDTEND:${stamp(end)}\nRRULE:FREQ=WEEKLY\nSUMMARY:Mounjaro dose reminder\nDESCRIPTION:Follow your prescribed dose schedule.\nBEGIN:VALARM\nTRIGGER:-PT30M\nACTION:DISPLAY\nDESCRIPTION:Mounjaro dose reminder\nEND:VALARM\nEND:VEVENT\nEND:VCALENDAR`;let blob=new Blob([ics],{type:"text/calendar"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mounjaro-reminder.ics";a.click();URL.revokeObjectURL(url)};
-document.getElementById("exportBtn").onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="mounjaro-backup.json";a.click();URL.revokeObjectURL(u)};
-document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.doses)||!Array.isArray(v.activities))throw 0;data=v;save();alert("Imported")}catch{alert("Invalid backup file")}};
-document.getElementById("deleteAll").onclick=()=>{if(confirm(tr("confirmDelete"))){data={doses:[],activities:[],reminder:null};save()}};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+function applySmartDoseSelection() {
+  const info = analyzeDoseCycle();
+  if (info.shouldUpgrade) {
+    document.getElementById("doseMg").value = String(info.suggestedDose);
+    manualDoseOverride = false;
+  }
+  updateSmartUI();
+}
+
+function updateSmartUI() {
+  const info = analyzeDoseCycle();
+  const cycleCountInBlock = info.streakOnCurrent % 4 === 0 && info.streakOnCurrent > 0 ? 4 : info.streakOnCurrent % 4;
+  const pct = Math.min(100, (cycleCountInBlock / 4) * 100);
+
+  document.getElementById("cycleBadge").textContent = `${cycleCountInBlock} / 4`;
+  document.getElementById("cycleBar").style.width = `${pct}%`;
+  document.getElementById("cycleHint").textContent = info.isMax
+    ? tr("maxDoseReached")(info.currentDose, info.streakOnCurrent)
+    : tr("cycleProgress")(info.currentDose, cycleCountInBlock);
+  document.getElementById("currentDoseSub").textContent = data.doses.length
+    ? `${tr("currentDoseLabel")}: ${info.currentDose} mg`
+    : "";
+
+  const homeBanner = document.getElementById("homeUpgradeBanner");
+  const formNotice = document.getElementById("formSmartNotice");
+
+  if (info.shouldUpgrade) {
+    const msg = tr("upgradeReady")(info.currentDose, info.suggestedDose);
+    document.getElementById("homeUpgradeText").textContent = msg;
+    document.getElementById("formSmartText").textContent = msg;
+    homeBanner.classList.remove("hidden");
+    formNotice.classList.toggle("hidden", editingDoseId !== null);
+    if (!editingDoseId && !manualDoseOverride) {
+      document.getElementById("doseMg").value = String(info.suggestedDose);
+    }
+  } else {
+    homeBanner.classList.add("hidden");
+    if (info.isMax && !editingDoseId) {
+      document.getElementById("formSmartText").textContent = tr("upgradeMaxNote")(info.currentDose);
+      formNotice.classList.remove("hidden");
+      document.getElementById("applySuggestionInForm").classList.add("hidden");
+    } else {
+      formNotice.classList.add("hidden");
+      document.getElementById("applySuggestionInForm").classList.remove("hidden");
+    }
+  }
+}
+
+document.getElementById("quickUpgradeBtn").onclick = () => {
+  applySmartDoseSelection();
+  showTab("dose");
+};
+document.getElementById("applySuggestionInForm").onclick = applySmartDoseSelection;
+document.getElementById("doseMg").onchange = () => { manualDoseOverride = true; };
+
+function setSite(site) {
+  selectedSite = site || "abdomen";
+  document.querySelectorAll("[data-site]").forEach(b => b.classList.toggle("selected", b.dataset.site === selectedSite));
+}
+
+function save() {
+  localStorage.setItem("mt_data", JSON.stringify(data));
+  render();
+}
+
+function syncFormLabels() {
+  document.getElementById("doseFormTitle").textContent = tr(editingDoseId ? "editDoseTitle" : "logDose");
+  document.getElementById("doseSubmitBtn").textContent = tr(editingDoseId ? "updateDose" : "saveDose");
+  document.getElementById("cancelDoseEdit").classList.toggle("hidden", !editingDoseId);
+
+  document.getElementById("activityFormTitle").textContent = tr(editingActivityId ? "editActivityTitle" : "dailyActivity");
+  document.getElementById("activitySubmitBtn").textContent = tr(editingActivityId ? "updateActivity" : "saveActivity");
+  document.getElementById("cancelActivityEdit").classList.toggle("hidden", !editingActivityId);
+}
+
+function setLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    el.textContent = tr(k);
+  });
+  document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "عربي";
+  syncFormLabels();
+  render();
+}
+
+document.getElementById("langBtn").onclick = () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("mt_lang", lang);
+  setLang();
+};
+
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => showTab(b.dataset.go));
+
+function showTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== id));
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  if (id === "dose") updateSmartUI();
+}
+
+document.querySelectorAll("[data-site]").forEach(b => b.onclick = () => setSite(b.dataset.site));
+
+const localDateTime = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+};
+
+const localDateOnly = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+
+function resetDoseForm() {
+  editingDoseId = null;
+  manualDoseOverride = false;
+  document.getElementById("doseForm").reset();
+  document.getElementById("doseDate").value = localDateTime();
+  setSite("abdomen");
+  syncFormLabels();
+  updateSmartUI();
+}
+
+function startEditDose(id) {
+  const item = data.doses.find(d => d.id === id);
+  if (!item) return;
+  editingDoseId = id;
+  manualDoseOverride = true;
+  document.getElementById("doseDate").value = item.date;
+  document.getElementById("doseMg").value = String(item.dose);
+  setSite(item.site);
+  document.getElementById("side").value = item.side;
+  document.getElementById("doseWeight").value = item.weight ?? "";
+  document.getElementById("doseNotes").value = item.notes || "";
+  syncFormLabels();
+  showTab("dose");
+}
+
+function deleteDose(id) {
+  if (!confirm(tr("confirmDeleteItem"))) return;
+  data.doses = data.doses.filter(d => d.id !== id);
+  if (editingDoseId === id) resetDoseForm();
+  save();
+}
+
+function resetActivityForm() {
+  editingActivityId = null;
+  document.getElementById("activityForm").reset();
+  document.getElementById("activityDate").value = localDateOnly();
+  syncFormLabels();
+}
+
+function startEditActivity(id) {
+  const item = data.activities.find(a => a.id === id);
+  if (!item) return;
+  editingActivityId = id;
+  document.getElementById("activityDate").value = item.date;
+  document.getElementById("steps").value = item.steps ?? "";
+  document.getElementById("exercise").value = item.exercise ?? "";
+  document.getElementById("workout").value = item.type || "walk";
+  document.getElementById("calories").value = item.calories ?? "";
+  syncFormLabels();
+  showTab("activity");
+}
+
+function deleteActivity(id) {
+  if (!confirm(tr("confirmDeleteItem"))) return;
+  data.activities = data.activities.filter(a => a.id !== id);
+  if (editingActivityId === id) resetActivityForm();
+  save();
+}
+
+document.getElementById("cancelDoseEdit").onclick = resetDoseForm;
+document.getElementById("doseResetBtn").onclick = () => setTimeout(() => {
+  editingDoseId = null;
+  manualDoseOverride = false;
+  document.getElementById("doseDate").value = localDateTime();
+  setSite("abdomen");
+  syncFormLabels();
+  updateSmartUI();
+}, 0);
+
+document.getElementById("cancelActivityEdit").onclick = resetActivityForm;
+
+document.getElementById("doseForm").onsubmit = e => {
+  e.preventDefault();
+  const w = parseFloat(document.getElementById("doseWeight").value);
+  const entry = {
+    id: editingDoseId || `dose_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    date: document.getElementById("doseDate").value,
+    dose: parseFloat(document.getElementById("doseMg").value),
+    site: selectedSite,
+    side: document.getElementById("side").value,
+    weight: Number.isFinite(w) ? w : null,
+    notes: document.getElementById("doseNotes").value.trim()
+  };
+  const wasEditing = Boolean(editingDoseId);
+  if (wasEditing) {
+    const idx = data.doses.findIndex(d => d.id === editingDoseId);
+    if (idx !== -1) data.doses[idx] = entry;
+    else data.doses.push(entry);
+  } else {
+    data.doses.push(entry);
+  }
+  data.doses.sort((a, b) => a.date.localeCompare(b.date));
+  save();
+  alert(tr(wasEditing ? "doseUpdated" : "doseSaved"));
+  resetDoseForm();
+  showTab("home");
+};
+
+document.getElementById("activityForm").onsubmit = e => {
+  e.preventDefault();
+  const entry = {
+    id: editingActivityId || `act_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    date: document.getElementById("activityDate").value,
+    steps: +document.getElementById("steps").value || 0,
+    exercise: +document.getElementById("exercise").value || 0,
+    type: document.getElementById("workout").value,
+    calories: +document.getElementById("calories").value || 0
+  };
+  const wasEditing = Boolean(editingActivityId);
+  if (wasEditing) {
+    const idx = data.activities.findIndex(a => a.id === editingActivityId);
+    if (idx !== -1) data.activities[idx] = entry;
+    else data.activities.push(entry);
+  } else {
+    data.activities = data.activities.filter(a => a.date !== entry.date);
+    data.activities.push(entry);
+  }
+  save();
+  alert(tr(wasEditing ? "activityUpdated" : "activitySaved"));
+  resetActivityForm();
+  showTab("home");
+};
+
+function fmtDate(s) {
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  return d.toLocaleString(greLocale(), { dateStyle: "medium", timeStyle: "short", calendar: "gregory" });
+}
+
+function fmtDayDate(dateStr) {
+  const d = new Date(dateStr.includes("T") ? dateStr : `${dateStr}T00:00:00`);
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString(greLocale(), { year: "numeric", month: "2-digit", day: "2-digit", calendar: "gregory" });
+}
+
+function render() {
+  document.getElementById("doseCount").textContent = data.doses.length;
+  const ws = data.doses.filter(d => d.weight != null);
+  const latest = ws.at(-1);
+  const first = ws[0];
+  document.getElementById("latestWeight").textContent = latest ? latest.weight.toFixed(1) + " " + tr("kg") : "—";
+  document.getElementById("weightChange").textContent = ws.length > 1 ? ((latest.weight - first.weight) > 0 ? "+" : "") + (latest.weight - first.weight).toFixed(1) + " " + tr("kg") : "—";
+
+  const today = localDateOnly();
+  const act = data.activities.find(a => a.date === today);
+  document.getElementById("todaySteps").textContent = act ? act.steps.toLocaleString() : "—";
+  document.getElementById("todayExerciseSub").textContent = act ? `${act.exercise} ${tr("minShort")} • ${act.calories} kcal` : "";
+
+  const r = data.reminder;
+  if (r) {
+    const now = new Date();
+    const d = new Date();
+    const diff = (+r.day - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    const [h, m] = r.time.split(":").map(Number);
+    d.setHours(h, m, 0, 0);
+    if (d <= now) d.setDate(d.getDate() + 7);
+    document.getElementById("nextLabel").textContent = d.toLocaleDateString(greLocale(), { weekday: "long", month: "short", day: "numeric", year: "numeric", calendar: "gregory" });
+    document.getElementById("nextSub").textContent = r.time;
+  } else {
+    document.getElementById("nextLabel").textContent = tr("noReminder");
+    document.getElementById("nextSub").textContent = "";
+  }
+
+  const list = document.getElementById("recentList");
+  list.innerHTML = "";
+  const recentDoses = [...data.doses].reverse().slice(0, 8);
+  recentDoses.forEach(d => {
+    const el = document.createElement("div");
+    el.className = "entry";
+    el.innerHTML = `
+      <div>
+        <b>${fmtDate(d.date)}</b>
+        <div class="muted">${tr("site")[d.site]} • ${tr("sideName")[d.side]}${d.notes ? " • " + d.notes : ""}</div>
+      </div>
+      <div style="text-align:end">
+        <span class="badge">${d.dose} mg</span>
+        <div class="muted" style="margin-top:4px">${d.weight ?? "—"} ${d.weight ? tr("kg") : ""}</div>
+        <div class="entry-actions">
+          <button type="button" class="btn-sm btn-edit" onclick="startEditDose('${d.id}')">${tr("edit")}</button>
+          <button type="button" class="btn-sm btn-del" onclick="deleteDose('${d.id}')">${tr("delete")}</button>
+        </div>
+      </div>`;
+    list.append(el);
+  });
+  if (!data.doses.length) list.textContent = tr("noEntries");
+
+  const totalMins = data.activities.reduce((sum, a) => sum + (+a.exercise || 0), 0);
+  const totalSteps = data.activities.reduce((sum, a) => sum + (+a.steps || 0), 0);
+  document.getElementById("activityTotals").textContent = data.activities.length
+    ? `${totalSteps.toLocaleString()} ${tr("steps")} • ${totalMins} ${tr("minShort")}`
+    : "";
+
+  const al = document.getElementById("activityList");
+  al.innerHTML = "";
+  [...data.activities].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15).forEach(a => {
+    const el = document.createElement("div");
+    el.className = "entry";
+    el.innerHTML = `
+      <div>
+        <b>${fmtDayDate(a.date)}</b>
+        <div class="muted">${tr(a.type)}</div>
+      </div>
+      <div style="text-align:end">
+        <b>${a.steps.toLocaleString()} ${tr("steps")}</b>
+        <div class="muted">${a.exercise} ${tr("minShort")} • ${a.calories} kcal</div>
+        <div class="entry-actions">
+          <button type="button" class="btn-sm btn-edit" onclick="startEditActivity('${a.id}')">${tr("edit")}</button>
+          <button type="button" class="btn-sm btn-del" onclick="deleteActivity('${a.id}')">${tr("delete")}</button>
+        </div>
+      </div>`;
+    al.append(el);
+  });
+  if (!data.activities.length) al.textContent = tr("noEntries");
+
+  drawChart(ws);
+  updateSmartUI();
+}
+
+function drawChart(ws) {
+  const c = document.getElementById("chart");
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (ws.length < 2) return;
+  const vals = ws.map(x => x.weight);
+  const min = Math.min(...vals) - 1;
+  const max = Math.max(...vals) + 1;
+  ctx.strokeStyle = "#1c7d6e";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ws.forEach((p, i) => {
+    const x = 30 + i * (c.width - 60) / (ws.length - 1);
+    const y = c.height - 30 - (p.weight - min) / (max - min) * (c.height - 60);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.stroke();
+  ws.forEach((p, i) => {
+    const x = 30 + i * (c.width - 60) / (ws.length - 1);
+    const y = c.height - 30 - (p.weight - min) / (max - min) * (c.height - 60);
+    ctx.fillStyle = "#0f5c52";
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+document.getElementById("saveReminder").onclick = () => {
+  data.reminder = { day: +document.getElementById("reminderDay").value, time: document.getElementById("reminderTime").value };
+  save();
+  alert(lang === "ar" ? "تم حفظ الموعد" : "Reminder saved");
+};
+
+function nextDoseDate() {
+  if (!data.reminder) return null;
+  const d = new Date();
+  const diff = (data.reminder.day - d.getDay() + 7) % 7;
+  d.setDate(d.getDate() + diff);
+  const [h, m] = data.reminder.time.split(":").map(Number);
+  d.setHours(h, m, 0, 0);
+  if (d <= new Date()) d.setDate(d.getDate() + 7);
+  return d;
+}
+
+document.getElementById("calendarBtn").onclick = () => {
+  const d = nextDoseDate();
+  if (!d) { alert(tr("noReminder")); return; }
+  const end = new Date(d.getTime() + 15 * 60000);
+  const stamp = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Mounjaro Tracker//EN\nBEGIN:VEVENT\nUID:${Date.now()}@mounjaro-tracker\nDTSTAMP:${stamp(new Date())}\nDTSTART:${stamp(d)}\nDTEND:${stamp(end)}\nRRULE:FREQ=WEEKLY\nSUMMARY:Mounjaro dose reminder\nDESCRIPTION:Follow your prescribed dose schedule.\nBEGIN:VALARM\nTRIGGER:-PT30M\nACTION:DISPLAY\nDESCRIPTION:Mounjaro dose reminder\nEND:VALARM\nEND:VEVENT\nEND:VCALENDAR`;
+  const blob = new Blob([ics], { type: "text/calendar" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mounjaro-reminder.ics";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById("exportBtn").onclick = () => {
+  const b = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement("a");
+  a.href = u;
+  a.download = "mounjaro-backup.json";
+  a.click();
+  URL.revokeObjectURL(u);
+};
+
+document.getElementById("importFile").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const v = JSON.parse(await f.text());
+    if (!Array.isArray(v.doses) || !Array.isArray(v.activities)) throw 0;
+    data = {
+      doses: v.doses.map((d, i) => ({ ...d, id: d.id || `dose_${i}_${Date.now()}` })),
+      activities: v.activities.map((a, i) => ({ ...a, id: a.id || `act_${i}_${Date.now()}` })),
+      reminder: v.reminder || null
+    };
+    resetDoseForm();
+    resetActivityForm();
+    save();
+    alert("Imported");
+  } catch {
+    alert("Invalid backup file");
+  }
+};
+
+document.getElementById("deleteAll").onclick = () => {
+  if (confirm(tr("confirmDelete"))) {
+    data = { doses: [], activities: [], reminder: null };
+    resetDoseForm();
+    resetActivityForm();
+    save();
+  }
+};
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+document.getElementById("doseDate").value = localDateTime();
+document.getElementById("activityDate").value = localDateOnly();
 setLang();
 </script>
 </body></html>
